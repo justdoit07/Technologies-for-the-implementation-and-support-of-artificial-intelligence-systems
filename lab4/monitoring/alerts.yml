@@ -1,0 +1,9 @@
+groups:
+  - name: ml_api
+    rules:
+      - alert: MlPredictionErrors
+        expr: increase(ml_errors_total[1m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: Prediction errors occurred in the last minute

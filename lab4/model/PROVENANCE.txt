@@ -1,0 +1,7 @@
+Source: pre-existing local Docker image churn-mlp:1.0.1, /app/model/.
+Exported model.joblib and metadata.json without retraining or modifying.
+Variant: v1; laboratory variant: A; task: classification.
+30 numeric features; classes: malignant, benign.
+Runtime in the source image: scikit-learn 1.6.1, numpy 2.1.3, joblib 1.4.2.
+Metrics in metadata.json are inherited training results, not measured again here.
+example_input.json is EXAMPLE_INPUT from the first test row of V1 (20%, stratified, random_state=42, rounded to 4 decimals).

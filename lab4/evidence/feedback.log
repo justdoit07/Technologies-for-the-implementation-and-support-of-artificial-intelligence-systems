@@ -1,0 +1,9 @@
+First input: [19.55, 28.77, 133.6, 1207.0, 0.0926, 0.2063, 0.1784, 0.1144, 0.1893, 0.0623, 0.8426, 1.199, 7.158, 106.4, 0.0064, 0.0476, 0.0386, 0.0152, 0.0194, 0.0053, 25.05, 36.27, 178.6, 1926.0, 0.1281, 0.5329, 0.4251, 0.1941, 0.2818, 0.1005]
+POST /predict 200 {"prediction_id": 6, "model_version": "1.0.0", "class_id": 0, "proba": [0.97218, 0.02782]}
+POST /feedback {"prediction_id": 6, "true_label": 0}
+HTTP 200 {"prediction_id": 6, "true_label": 0, "class_id": 0, "is_correct": true}
+PASS repeat: unchanged label, timestamp and prediction 2026-12-23T16:23:33.598800+00:00
+POST /feedback {"prediction_id": 7, "true_label": 0} HTTP 404
+POST /feedback {"prediction_id": 6, "true_label": 2} HTTP 422
+PASS unlabelled row excluded from accuracy
+PASS SQL {"first_id": 6, "last_id": 119, "labelled": 114, "correct": 108, "errors": 6, "accuracy_pct": 94.74}

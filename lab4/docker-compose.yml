@@ -1,0 +1,80 @@
+name: lab4_compose
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ml
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python tools/init_env.py}
+      POSTGRES_DB: ml
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ml -d ml"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [ml_net]
+
+  ml-api:
+    build: .
+    image: lab4-ml-api:1.1.0
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      DATABASE_URL: postgresql://ml@db:5432/ml
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Run python tools/init_env.py}
+      MODEL_VERSION: "1.0.0"
+    volumes:
+      - ./model:/app/model:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks: [ml_net]
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - promdata:/prometheus
+    networks: [ml_net]
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Run python tools/init_env.py}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - grafanadata:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+    networks: [ml_net]
+
+volumes:
+  pgdata:
+  promdata:
+  grafanadata:
+
+networks:
+  ml_net:
+    driver: bridge

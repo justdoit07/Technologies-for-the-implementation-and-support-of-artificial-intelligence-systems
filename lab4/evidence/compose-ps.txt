@@ -1,0 +1,5 @@
+NAME                        IMAGE                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+lab4_compose-db-1           postgres:16-alpine        "docker-entrypoint.s…"   db           26 seconds ago   Up 25 seconds (healthy)   5432/tcp
+lab4_compose-grafana-1      grafana/grafana:11.0.0    "/run.sh"                grafana      26 seconds ago   Up 24 seconds             127.0.0.1:3001->3000/tcp
+lab4_compose-ml-api-1       lab4-ml-api:1.1.0         "uvicorn app.main:ap…"   ml-api       26 seconds ago   Up 19 seconds (healthy)   127.0.0.1:8001->8000/tcp
+lab4_compose-prometheus-1   prom/prometheus:v2.53.0   "/bin/prometheus --c…"   prometheus   26 seconds ago   Up 25 seconds             127.0.0.1:9090->9090/tcp
