@@ -1,0 +1,14 @@
+# ---- builder ----
+FROM python:3.11 AS builder
+WORKDIR /build
+COPY requirements.txt .
+RUN pip install --prefix=/install -r requirements.txt
+
+# ---- runtime ----
+FROM python:3.11-slim
+COPY --from=builder /install /usr/local
+WORKDIR /app
+ENV MODEL_PATH=/app/model/model.joblib
+COPY app/ ./app/
+COPY model/ ./model/
+ENTRYPOINT ["python", "app/app.py"]
