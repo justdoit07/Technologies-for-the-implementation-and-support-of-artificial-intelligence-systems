@@ -1,0 +1,112 @@
+docker build --no-cache --progress=plain -t mlp-fastapi:lr6-v1 -f trial/Dockerfile trial
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 413B 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 112B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 ...
+
+#5 [1/6] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.3s done
+#5 DONE 0.3s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 114.60kB 0.2s done
+#4 DONE 0.5s
+
+#7 [3/6] COPY requirements-fastapi.txt .
+#7 DONE 0.8s
+
+#8 [4/6] RUN pip install --no-cache-dir --disable-pip-version-check -r requirements-fastapi.txt
+#8 19.88 Collecting scikit-learn==1.7.2 (from -r requirements-fastapi.txt (line 1))
+#8 20.73   Downloading scikit_learn-1.7.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+#8 23.48 Collecting numpy==2.2.6 (from -r requirements-fastapi.txt (line 2))
+#8 23.65   Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+#8 25.56 Collecting scipy==1.15.3 (from -r requirements-fastapi.txt (line 3))
+#8 25.72   Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+#8 26.42 Collecting joblib==1.5.2 (from -r requirements-fastapi.txt (line 4))
+#8 26.61   Downloading joblib-1.5.2-py3-none-any.whl.metadata (5.6 kB)
+#8 27.74 Collecting fastapi==0.119.1 (from -r requirements-fastapi.txt (line 5))
+#8 27.95   Downloading fastapi-0.119.1-py3-none-any.whl.metadata (28 kB)
+#8 30.15 Collecting pydantic==2.12.5 (from -r requirements-fastapi.txt (line 6))
+#8 30.37   Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+#8 31.07 Collecting uvicorn==0.38.0 (from -r requirements-fastapi.txt (line 7))
+#8 31.27   Downloading uvicorn-0.38.0-py3-none-any.whl.metadata (6.8 kB)
+#8 31.58 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.7.2->-r requirements-fastapi.txt (line 1))
+#8 31.87   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 32.78 Collecting starlette<0.49.0,>=0.40.0 (from fastapi==0.119.1->-r requirements-fastapi.txt (line 5))
+#8 32.94   Downloading starlette-0.48.0-py3-none-any.whl.metadata (6.3 kB)
+#8 33.53 Collecting typing-extensions>=4.8.0 (from fastapi==0.119.1->-r requirements-fastapi.txt (line 5))
+#8 33.72   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 33.95 Collecting annotated-types>=0.6.0 (from pydantic==2.12.5->-r requirements-fastapi.txt (line 6))
+#8 34.17   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 48.62 Collecting pydantic-core==2.41.5 (from pydantic==2.12.5->-r requirements-fastapi.txt (line 6))
+#8 48.83   Downloading pydantic_core-2.41.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+#8 49.09 Collecting typing-inspection>=0.4.2 (from pydantic==2.12.5->-r requirements-fastapi.txt (line 6))
+#8 49.31   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 49.71 Collecting click>=7.0 (from uvicorn==0.38.0->-r requirements-fastapi.txt (line 7))
+#8 49.86   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 50.05 Collecting h11>=0.8 (from uvicorn==0.38.0->-r requirements-fastapi.txt (line 7))
+#8 50.30   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 50.64 Collecting anyio<5,>=3.6.2 (from starlette<0.49.0,>=0.40.0->fastapi==0.119.1->-r requirements-fastapi.txt (line 5))
+#8 50.80   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 51.17 Collecting idna>=2.8 (from anyio<5,>=3.6.2->starlette<0.49.0,>=0.40.0->fastapi==0.119.1->-r requirements-fastapi.txt (line 5))
+#8 51.68   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 51.90 Downloading scikit_learn-1.7.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.5 MB)
+#8 71.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 516.4 kB/s eta 0:00:00
+#8 71.30 Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+#8 96.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 664.8 kB/s eta 0:00:00
+#8 96.94 Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.3 MB)
+#8 187.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.3/37.3 MB 227.9 kB/s eta 0:00:00
+#8 188.1 Downloading joblib-1.5.2-py3-none-any.whl (308 kB)
+#8 189.3 Downloading fastapi-0.119.1-py3-none-any.whl (108 kB)
+#8 190.2 Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)
+#8 191.6 Downloading uvicorn-0.38.0-py3-none-any.whl (68 kB)
+#8 191.8 Downloading pydantic_core-2.41.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#8 196.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 422.1 kB/s eta 0:00:00
+#8 196.8 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 197.0 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 197.3 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 197.5 Downloading starlette-0.48.0-py3-none-any.whl (73 kB)
+#8 197.7 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 197.9 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 198.1 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 198.3 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 198.6 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 201.1 Installing collected packages: typing-extensions, threadpoolctl, numpy, joblib, idna, h11, click, annotated-types, uvicorn, typing-inspection, scipy, pydantic-core, anyio, starlette, scikit-learn, pydantic, fastapi
+#8 226.4 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.119.1 h11-0.16.0 idna-3.22 joblib-1.5.2 numpy-2.2.6 pydantic-2.12.5 pydantic-core-2.41.5 scikit-learn-1.7.2 scipy-1.15.3 starlette-0.48.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.38.0
+#8 226.4 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 DONE 228.0s
+
+#9 [5/6] COPY app/ ./app/
+#9 DONE 0.5s
+
+#10 [6/6] COPY model/model.joblib ./model/model.joblib
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 27.8s done
+#11 exporting manifest sha256:55ad04aa8bd33a58497d2def7ed24ab79bab081091f5cdef6fb8d50dc2a95067 0.0s done
+#11 exporting config sha256:e0c8a997bb073ff4a65c3838cdc0f8df5102b87713b51ae1a6a892fe842ea156 0.0s done
+#11 exporting attestation manifest sha256:b944c15b78eb9be6354b4a65328f78a369da38425b2116c08a2fa8d4b6d6e131 0.0s done
+#11 exporting manifest list sha256:63751030b1ba0c8e532223a8ababbe1752636668a746dce188435ce741044923 0.0s done
+#11 naming to docker.io/library/mlp-fastapi:lr6-v1 done
+#11 unpacking to docker.io/library/mlp-fastapi:lr6-v1
+#11 unpacking to docker.io/library/mlp-fastapi:lr6-v1 10.1s done
+#11 DONE 38.1s
+Image: sha256:63751030b1ba0c8e532223a8ababbe1752636668a746dce188435ce741044923
+Time (s): 276.1308648

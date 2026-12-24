@@ -1,0 +1,295 @@
+components:
+  schemas:
+    InternalServerError:
+      description: Internal Server Error
+      properties:
+        detail:
+          title: Error Detail
+          type: string
+        error:
+          title: Message
+          type: string
+      required:
+      - error
+      title: InternalServerError
+      type: object
+    InvalidArgument:
+      description: Bad Request
+      properties:
+        detail:
+          title: Error Detail
+          type: string
+        error:
+          title: Message
+          type: string
+      required:
+      - error
+      title: InvalidArgument
+      type: object
+    NotFound:
+      description: Not Found
+      properties:
+        detail:
+          title: Error Detail
+          type: string
+        error:
+          title: Message
+          type: string
+      required:
+      - error
+      title: NotFound
+      type: object
+    TaskStatusResponse:
+      properties:
+        created_at:
+          title: Created At
+          type: string
+        executed_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Executed At
+        status:
+          enum:
+          - in_progress
+          - success
+          - failure
+          - cancelled
+          title: Status
+          type: string
+        task_id:
+          title: Task Id
+          type: string
+      required:
+      - task_id
+      - status
+      - created_at
+      - executed_at
+      title: TaskStatusResponse
+      type: object
+    batches__Input:
+      properties: {}
+      title: batches__Input
+      type: object
+    metadata__Input:
+      properties: {}
+      title: metadata__Input
+      type: object
+    predict__Input:
+      properties:
+        features:
+          items:
+            items:
+              type: number
+            type: array
+          title: Features
+          type: array
+      required:
+      - features
+      title: predict__Input
+      type: object
+info:
+  contact:
+    email: contact@bentoml.com
+    name: BentoML Team
+  description: "# MLPService:dev\n\n[![pypi_status](https://img.shields.io/badge/BentoML-1.4.40-informational)](https://pypi.org/project/BentoML)\n\
+    [![documentation_status](https://readthedocs.org/projects/bentoml/badge/?version=latest)](https://docs.bentoml.com/)\n\
+    [![join_slack](https://badgen.net/badge/Join/BentoML%20Slack/cyan?icon=slack)](https://l.bentoml.com/join-slack-swagger)\n\
+    [![BentoML GitHub Repo](https://img.shields.io/github/stars/bentoml/bentoml?style=social)](https://github.com/bentoml/BentoML)\n\
+    [![Twitter Follow](https://img.shields.io/twitter/follow/bentomlai?label=Follow%20BentoML&style=social)](https://twitter.com/bentomlai)\n\
+    \nThis is a Machine Learning Service created with BentoML.\n\n## Help\n\n* [\U0001F4D6\
+    \ Documentation](https://docs.bentoml.com/en/latest/): Learn how to use BentoML.\n\
+    * [\U0001F4AC Community](https://l.bentoml.com/join-slack-swagger): Join the BentoML\
+    \ Slack community.\n* [\U0001F41B GitHub Issues](https://github.com/bentoml/BentoML/issues):\
+    \ Report bugs and feature requests.\n* Tip: you can also [customize this README](https://docs.bentoml.com/en/latest/reference/bentoml/bento-build-options.html#description).\n"
+  title: MLPService
+  version: None
+openapi: 3.0.2
+paths:
+  /batches:
+    post:
+      description: "\u0420\u0430\u0437\u043C\u0435\u0440\u044B \u043F\u0430\u043A\u0435\
+        \u0442\u043E\u0432 \u0441 \u043D\u0430\u0447\u0430\u043B\u0430 \u0443\u0447\
+        \u0435\u0431\u043D\u043E\u0433\u043E \u0437\u0430\u043F\u0443\u0441\u043A\u0430\
+        ."
+      operationId: MLPService__batches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              title: Input
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                items:
+                  type: integer
+                type: array
+          description: Successful Response
+        400:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidArgument'
+          description: Bad Request
+        404:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+          description: Not Found
+        500:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+          description: Internal Server Error
+      tags:
+      - Service APIs
+      x-bentoml-name: batches
+  /healthz:
+    get:
+      description: Health check endpoint. Expecting an empty response with status
+        code <code>200</code> when the service is in health state. The <code>/healthz</code>
+        endpoint is <b>deprecated</b>. (since Kubernetes v1.16)
+      responses:
+        '200':
+          description: Successful Response
+      tags:
+      - Infrastructure
+  /livez:
+    get:
+      description: Health check endpoint for Kubernetes. Healthy endpoint responses
+        with a <code>200</code> OK status.
+      responses:
+        '200':
+          description: Successful Response
+      tags:
+      - Infrastructure
+  /metadata:
+    post:
+      description: ''
+      operationId: MLPService__metadata
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties: {}
+              title: Input
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Successful Response
+        400:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidArgument'
+          description: Bad Request
+        404:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+          description: Not Found
+        500:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+          description: Internal Server Error
+      tags:
+      - Service APIs
+      x-bentoml-name: metadata
+  /metrics:
+    get:
+      description: Prometheus metrics endpoint. The <code>/metrics</code> responses
+        with a <code>200</code>. The output can then be used by a Prometheus sidecar
+        to scrape the metrics of the service.
+      responses:
+        '200':
+          description: Successful Response
+      tags:
+      - Infrastructure
+  /predict:
+    post:
+      description: "\u041E\u0434\u043D\u0430 \u0441\u0442\u0440\u043E\u043A\u0430\
+        \ \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u0442 30 \u043F\u0440\u0438\u0437\
+        \u043D\u0430\u043A\u043E\u0432. \u041F\u043E\u0440\u044F\u0434\u043E\u043A\
+        \ \u043E\u0442\u0432\u0435\u0442\u043E\u0432 \u0441\u043E\u0432\u043F\u0430\
+        \u0434\u0430\u0435\u0442 \u0441 \u0432\u0445\u043E\u0434\u043D\u044B\u043C\
+        ."
+      operationId: MLPService__predict
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                features:
+                  items:
+                    items:
+                      type: number
+                    type: array
+                  title: Features
+                  type: array
+              required:
+              - features
+              title: Input
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: true
+                  type: object
+                type: array
+          description: Successful Response
+        400:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidArgument'
+          description: Bad Request
+        404:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+          description: Not Found
+        500:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+          description: Internal Server Error
+      tags:
+      - Service APIs
+      x-bentoml-name: predict
+  /readyz:
+    get:
+      description: A <code>200</code> OK status from <code>/readyz</code> endpoint
+        indicated the service is ready to accept traffic. From that point and onward,
+        Kubernetes will use <code>/livez</code> endpoint to perform periodic health
+        checks.
+      responses:
+        '200':
+          description: Successful Response
+      tags:
+      - Infrastructure
+servers:
+- url: .
+tags:
+- description: BentoML Service API endpoints for inference.
+  name: Service APIs
+- description: Common infrastructure endpoints for observability.
+  name: Infrastructure

@@ -1,0 +1,50 @@
+args: {}
+conda:
+  channels: null
+  dependencies: null
+  environment_yml: null
+  pip: null
+description: null
+docker:
+  base_image: python:3.12.10-slim-bookworm
+  cuda_version: null
+  distro: null
+  dockerfile_template: null
+  env:
+    BENTOML_DO_NOT_TRACK: 'True'
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+  python_version: null
+  setup_script: null
+  system_packages: null
+envs: []
+exclude: []
+include:
+- service.py
+labels:
+  lab: '6'
+  variant: v1
+models: []
+name: null
+python:
+  extra_index_url: null
+  find_links: null
+  index_url: null
+  is_src_layout: false
+  lock_packages: false
+  no_index: null
+  pack_git_packages: true
+  packages:
+  - bentoml==1.4.40
+  - scikit-learn==1.7.2
+  - numpy==2.2.6
+  - scipy==1.15.3
+  - joblib==1.5.2
+  - fastapi==0.119.1
+  - pydantic==2.12.5
+  - uvicorn==0.38.0
+  pip_args: null
+  requirements_txt: null
+  trusted_host: null
+  wheels: null
+service: service:MLPService
