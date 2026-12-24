@@ -1,7 +1,0 @@
-INFO:     Started server process [1]
-INFO:     172.17.0.1:56992 - "GET /ready HTTP/1.1" 200 OK
-INFO:     Waiting for application startup.
-INFO:ml-api:Model loaded: /app/model/model.joblib version=1.0.0
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-INFO:     172.17.0.1:57004 - "POST /predict/batch HTTP/1.1" 200 OK

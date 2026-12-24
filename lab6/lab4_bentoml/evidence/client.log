@@ -1,2 +1,0 @@
-POST /metadata 200 {'task': 'classification', 'model': 'churn_mlp:iythsuh7okhxparc', 'variant': 'v1', 'n_features': 30, 'classes': [0, 1]}
-POST /predict 200 [{'class_id': 0, 'proba': [0.9721541031046379, 0.027845896895362095]}]

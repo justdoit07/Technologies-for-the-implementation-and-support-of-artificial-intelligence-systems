@@ -1,7 +1,0 @@
-GET /docs 200
-GET /docs.json 200
-GET /metrics 200
-GET /readyz 200
-FastAPI: совпало с Pipeline 114/114, с метками 108/114, max |Δp| = 2.2e-16
-BentoML: совпало с Pipeline 114/114, с метками 108/114, max |Δp| = 2.2e-16
-Один запрос с двумя строками, классы: [0, 1]
