@@ -1,0 +1,85 @@
+{
+  "name": "MLPService",
+  "type": "service",
+  "routes": [
+    {
+      "name": "batches",
+      "route": "/batches",
+      "batchable": false,
+      "input": {
+        "properties": {},
+        "title": "Input",
+        "type": "object"
+      },
+      "output": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "is_task": false
+    },
+    {
+      "name": "metadata",
+      "route": "/metadata",
+      "batchable": false,
+      "input": {
+        "properties": {},
+        "title": "Input",
+        "type": "object"
+      },
+      "output": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "is_task": false
+    },
+    {
+      "name": "predict",
+      "route": "/predict",
+      "batchable": true,
+      "input": {
+        "properties": {
+          "features": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Features",
+            "type": "array"
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "title": "Input",
+        "type": "object"
+      },
+      "output": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "is_task": false
+    }
+  ],
+  "description": "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f Breast Cancer Wisconsin \u043f\u043e 30 \u043f\u0440\u0438\u0437\u043d\u0430\u043a\u0430\u043c. \u0412\u0430\u0440\u0438\u0430\u043d\u0442 V1.",
+  "paths": {
+    "/batches": {
+      "mounted": false
+    },
+    "/metadata": {
+      "mounted": false
+    },
+    "/predict": {
+      "mounted": false
+    },
+    "/docs": {
+      "mounted": true
+    }
+  }
+}

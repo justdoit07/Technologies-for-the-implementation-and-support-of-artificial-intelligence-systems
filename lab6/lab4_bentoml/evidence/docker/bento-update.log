@@ -1,0 +1,156 @@
+docker build --progress=plain -t mlp-bento:lr6-v1 -f tested/docker_bento/env/docker/Dockerfile.wheels tested/docker_bento
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.wheels
+#1 transferring dockerfile: 3.44kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.1s
+
+#4 [base-container  1/11] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 137.83kB 0.1s done
+#5 DONE 0.1s
+
+#6 [base-container  2/11] RUN if command -v groupadd &>/dev/null; then     groupadd -g 1034 -o bentoml && useradd -m -u 1034 -g 1034 -o -r bentoml;     else     addgroup -g 1034 -S bentoml && adduser -u 1034 -G bentoml -S bentoml;     fi
+#6 CACHED
+
+#7 [base-container  3/11] RUN mkdir /home/bentoml/bento && chown bentoml:bentoml /home/bentoml/bento -R
+#7 CACHED
+
+#8 [base-container  4/11] WORKDIR /home/bentoml/bento
+#8 CACHED
+
+#9 [base-container  5/11] COPY --chown=bentoml:bentoml ./env/docker ./env/docker/
+#9 DONE 0.1s
+
+#10 [base-container  6/11] RUN  { command -v uv >/dev/null && uv --version | awk '{split($2,v,"."); exit !(v[1]>0||v[2]>13||(v[2]==13&&v[3]>=4))}'; } || {     printf '%s\n' 'uv==0.13.4       --hash=sha256:205a4f93e568fb24f45a2f3834f1c0a8f1adb5f396bf473c71030ed707dce048       --hash=sha256:e90ab42825587821096cb0d071e387468da38cfa22818c91f9c0b3c0453048e8       --hash=sha256:3a9dcb6762c3ba249d8c084315ba03839082af3ece3536cc4164ec735c351d68       --hash=sha256:8ae6ff2b07892379dc767c9064c2b8bbfac88e767edac7ce28e1b0f15d86abb4       --hash=sha256:25cc14ff4fd8335d3be2cc493a621a003fdafcb0fb1c953c905daabe4def5ab8       --hash=sha256:77062b02856c74697f48328d8a6583ab07e6da0a993e86c2db46f3d1da27c637       --hash=sha256:fb0e2028d9a8929884344afb7d91d0f65d9783f640d28aede89fca3602bedde9       --hash=sha256:05e4332791b4d55b6dde8695b7fa6079b26991519f44760887c5dfbd5ca4fe53       --hash=sha256:7b3cdf868e5415631fe797b648c0d6945d38d388f23367bdd0b6332e80a1fcb0       --hash=sha256:4e6b08578c920b86910897f36bb6da7229c8e7e0187976570e2a538cb28b777e       --hash=sha256:d86a5dec8ab30c70519c71ca5085c8aaf28664836cbc600951cedaa3fc678cbf       --hash=sha256:5d89d1028c2e22977d9215cbb79cfe12559cb0c8a507a12e2f3a7e47930cf1bf       --hash=sha256:52b5c753a7c2d5f8323a70bb4c93118988356331d0758afa6446c81f974e7196       --hash=sha256:b0bff5b9a5061f7a35b1d0c1a94c19af134222c48eb7aadc42f85a038be1b248' > /tmp/uv-requirements.txt &&     pip install --no-cache-dir --require-hashes -r /tmp/uv-requirements.txt &&     rm /tmp/uv-requirements.txt; }
+#10 8.933 Collecting uv==0.13.4 (from -r /tmp/uv-requirements.txt (line 1))
+#10 9.551   Downloading uv-0.13.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.2 MB)
+#10 243.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.2/17.2 MB 60.4 kB/s eta 0:00:00
+#10 243.7 Installing collected packages: uv
+#10 244.1 Successfully installed uv-0.13.4
+#10 244.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 245.7 
+#10 245.7 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#10 245.7 [notice] To update, run: pip install --upgrade pip
+#10 DONE 246.2s
+
+#11 [base-container  7/11] RUN  UV_PYTHON_INSTALL_DIR=/app/python/ uv venv --python 3.12 /app/.venv &&     chown -R bentoml:bentoml /app/.venv
+#11 0.686 Using CPython 3.12.10 interpreter at: /usr/local/bin/python3.12
+#11 0.686 Creating virtual environment at: /app/.venv
+#11 DONE 0.7s
+
+#12 [base-container  8/11] COPY --chown=bentoml:bentoml ./env/python ./env/python/
+#12 DONE 0.1s
+
+#13 [base-container  9/11] RUN  --mount=type=cache,sharing=locked,target=/root/.cache/ if [ -d ./src ];     then INSTALL_ROOT="./src";     else INSTALL_ROOT="./env/python";     fi; uv --directory $INSTALL_ROOT pip install -r /home/bentoml/bento/env/python/requirements.txt
+#13 0.477 Using Python 3.12.10 environment at: /app/.venv
+#13 1.844 Resolved 73 packages in 1.36s
+#13 1.911 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+#13 1.913          If the cache and target directories are on different filesystems, hardlinking may not be supported.
+#13 1.913          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+#13 9.453 Installed 73 packages in 7.54s
+#13 17.12 Bytecode compiled 4178 files in 7.67s
+#13 17.12  + a2wsgi==1.10.11
+#13 17.12  + aiohappyeyeballs==2.7.1
+#13 17.12  + aiohttp==3.14.5
+#13 17.12  + aiohttp-asgi-connector==1.2.0
+#13 17.12  + aiosignal==1.4.0
+#13 17.12  + aiosqlite==0.22.1
+#13 17.12  + annotated-types==0.8.0
+#13 17.12  + anyio==4.16.0
+#13 17.12  + asgiref==3.14.0
+#13 17.12  + attrs==26.1.0
+#13 17.12  + bentoml==1.4.40
+#13 17.12  + cattrs==23.1.2
+#13 17.12  + certifi==2026.11.20
+#13 17.12  + click==8.5.1
+#13 17.12  + click-option-group==0.5.10
+#13 17.12  + cloudpickle==3.1.3
+#13 17.12  + fastapi==0.119.1
+#13 17.12  + frozenlist==1.8.0
+#13 17.12  + fsspec==2026.9.0
+#13 17.12  + h11==0.16.0
+#13 17.12  + httpcore==1.0.9
+#13 17.12  + httpx==0.29.0
+#13 17.12  + httpx-ws==0.10.0
+#13 17.12  + idna==3.22
+#13 17.12  + jinja2==3.1.6
+#13 17.12  + joblib==1.5.2
+#13 17.12  + kantoku==0.18.3
+#13 17.12  + markdown-it-py==4.4.0
+#13 17.13  + markupsafe==3.0.4
+#13 17.13  + mdurl==0.1.2
+#13 17.13  + multidict==7.3.0
+#13 17.13  + numpy==2.2.6
+#13 17.13  + nvidia-ml-py==13.620.70
+#13 17.13  + opentelemetry-api==1.46.2
+#13 17.13  + opentelemetry-instrumentation==0.67b2
+#13 17.13  + opentelemetry-instrumentation-aiohttp-client==0.67b2
+#13 17.13  + opentelemetry-instrumentation-asgi==0.67b2
+#13 17.13  + opentelemetry-sdk==1.46.2
+#13 17.13  + opentelemetry-semantic-conventions==0.67b2
+#13 17.13  + opentelemetry-util-http==0.67b2
+#13 17.13  + packaging==26.4
+#13 17.13  + pathspec==1.1.1
+#13 17.13  + pip-requirements-parser==32.0.1
+#13 17.13  + prometheus-client==0.27.0
+#13 17.13  + propcache==0.5.4
+#13 17.13  + psutil==7.2.2
+#13 17.13  + pydantic==2.12.5
+#13 17.13  + pydantic-core==2.41.5
+#13 17.13  + pygments==2.21.1
+#13 17.13  + pyparsing==3.3.4
+#13 17.13  + python-dateutil==4.0.0
+#13 17.13  + python-json-logger==4.2.0
+#13 17.13  + python-multipart==0.0.37
+#13 17.13  + pyyaml==6.0.5
+#13 17.13  + pyzmq==27.3.0
+#13 17.13  + rich==15.0.0
+#13 17.13  + rich-toolkit==0.20.6
+#13 17.13  + schema==0.7.8
+#13 17.13  + scikit-learn==1.7.2
+#13 17.13  + scipy==1.15.3
+#13 17.13  + simple-di==0.1.5
+#13 17.13  + starlette==0.48.0
+#13 17.13  + threadpoolctl==3.8.0
+#13 17.13  + tomli-w==1.2.0
+#13 17.13  + tornado==6.6.2
+#13 17.13  + typing-extensions==4.16.0
+#13 17.13  + typing-inspection==0.4.5
+#13 17.13  + tzdata==2026.6
+#13 17.13  + uvicorn==0.38.0
+#13 17.13  + watchfiles==1.3.0
+#13 17.13  + wrapt==2.5.2
+#13 17.13  + wsproto==1.3.2
+#13 17.13  + yarl==1.25.1
+#13 DONE 18.0s
+
+#14 [base-container 10/11] COPY --chown=bentoml:bentoml . ./
+#14 DONE 0.3s
+
+#15 [base-container 11/11] RUN chmod +x /home/bentoml/bento/env/docker/entrypoint.sh
+#15 DONE 1.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 16.2s done
+#16 exporting manifest sha256:95408f3740b9f4c22e7972996508460f4fa1442da3957920b84f70235741a00c 0.0s done
+#16 exporting config sha256:c14cd931aed97e0730d44146bc79cf8d3f1b5fcc167320e06693e2811bf5ce79 0.0s done
+#16 exporting attestation manifest sha256:e9b03a2ffdb2b54ced436936028672f073e0282e279df3251bb94dc6f002380a 0.0s done
+#16 exporting manifest list sha256:d7f2042ac683112543b449325da6ec6fb115f8c08aa828fc60d62d8f11e3c3a3 0.0s done
+#16 naming to docker.io/library/mlp-bento:lr6-v1 done
+#16 unpacking to docker.io/library/mlp-bento:lr6-v1
+#16 unpacking to docker.io/library/mlp-bento:lr6-v1 12.8s done
+#16 DONE 29.1s
+Image: sha256:d7f2042ac683112543b449325da6ec6fb115f8c08aa828fc60d62d8f11e3c3a3
+Time (s): 298.3214045

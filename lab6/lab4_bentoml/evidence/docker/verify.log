@@ -1,0 +1,16 @@
+Проверка образов
+docker run --rm -d --name lr6-fastapi-27 -e BENTOML_DO_NOT_TRACK=True -e OPENBLAS_NUM_THREADS=1 -p 127.0.0.1::8000 mlp-fastapi:lr6-v1
+a2d22f95f9b64224eaefcae237ed62cf680121f3be665cd17959be640fad2783
+127.0.0.1:58591
+docker run --rm -d --name lr6-bento-27 -e BENTOML_DO_NOT_TRACK=True -e OPENBLAS_NUM_THREADS=1 -p 127.0.0.1::3000 mlp-bento:lr6-v1
+3ec24ffd57c802c315ef03a7835815012c00170d3dfd4df4e0ae275fa7c41f85
+127.0.0.1:58593
+GET http://127.0.0.1:58591/ready HTTP 200
+GET http://127.0.0.1:58593/readyz HTTP 200
+POST http://127.0.0.1:58593/metadata HTTP 200
+{"task":"classification","model":"churn_mlp:iythsuh7okhxparc","variant":"v1","n_features":30,"classes":[0,1]}
+POST http://127.0.0.1:58593/predict HTTP 200
+POST http://127.0.0.1:58591/predict/batch HTTP 200
+[{"class_id":0,"proba":[0.9721541031046379,0.027845896895362106]},{"class_id":1,"proba":[0.0053693347746888165,0.9946306652253112]}]
+Both images: class_id and proba match for 2/2 samples.
+GET http://127.0.0.1:58593/metrics HTTP 200
