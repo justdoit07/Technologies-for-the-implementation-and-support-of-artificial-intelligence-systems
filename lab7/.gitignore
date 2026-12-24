@@ -1,0 +1,32 @@
+# Python, Jupyter и локальные окружения
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+data/
+lab5_resnet/results/
+Lab7_ResNet_MNIST*.zip
+
+# Настройки, системные и временные файлы
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+~WRL*
+*.tmp
+
+# Материалы лабораторной
+!*.docx
+!*.ipynb
+!lab5_resnet/model/
+!lab5_resnet/model/*.onnx
+!lab5_resnet/model/*.pt
+!results/
+!results/*/
+!results/*/*.log

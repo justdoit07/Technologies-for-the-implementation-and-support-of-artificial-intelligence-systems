@@ -1,0 +1,10 @@
+GET /health  HTTP 200
+GET /metadata  HTTP 200
+GET /docs  HTTP 200
+GET /openapi.json  HTTP 200
+POST /predict  sample.png  HTTP 200
+Истинная цифра 7
+{"class_id": 7, "class_name": "7", "proba": [1e-07, 1.517e-05, 3.433e-05, 5.412e-05, 8e-07, 4.5e-07, 2e-08, 0.99989232, 1.9e-07, 2.52e-06]}
+POST /predict  повреждённый файл  HTTP 422
+POST /predict  без файла  HTTP 422
+

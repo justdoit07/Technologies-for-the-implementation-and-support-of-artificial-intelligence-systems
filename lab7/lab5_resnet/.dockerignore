@@ -1,0 +1,10 @@
+*
+!app/
+!app/__init__.py
+!app/main.py
+!model/
+!model/resnet.onnx
+!model/meta.json
+!requirements.txt
+model/*.pt
+app/__pycache__/

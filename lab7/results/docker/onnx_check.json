@@ -1,0 +1,17 @@
+[
+  {
+    "batch": 1,
+    "max_abs_error": 1.2814998626708984e-06,
+    "matches": 1
+  },
+  {
+    "batch": 16,
+    "max_abs_error": 6.67572021484375e-06,
+    "matches": 16
+  },
+  {
+    "batch": 128,
+    "max_abs_error": 7.62939453125e-06,
+    "matches": 128
+  }
+]

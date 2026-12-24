@@ -1,0 +1,18 @@
+docker run -d --rm --name lab7-resnet-check -p 127.0.0.1:8077:8000 lab7-resnet:1.0.0
+a7c9d373fa9a8551b4b4902fc181ffe3eca1b0a1ebd0098dc49a270506ffcb16
+CONTAINER ID   IMAGE               COMMAND                  CREATED          STATUS                    PORTS                      NAMES
+a7c9d373fa9a   lab7-resnet:1.0.0   "uvicorn app.main:ap…"   17 seconds ago   Up 14 seconds (healthy)   127.0.0.1:8077->8000/tcp   lab7-resnet-check
+sha256:1bd111a9b5d394c551f58e3c7c3c1e2d333043a99dcf3f95b10ec51ba1357585 162796269 bytes
+INFO:     127.0.0.1:54888 - "GET /health HTTP/1.1" 200 OK
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:54204 - "GET /metadata HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54204 - "GET /docs HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54204 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54204 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54204 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:54204 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:38374 - "GET /docs HTTP/1.1" 200 OK
+INFO:     172.17.0.1:52394 - "GET /openapi.json HTTP/1.1" 200 OK
