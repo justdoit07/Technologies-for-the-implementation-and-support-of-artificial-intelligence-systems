@@ -1,0 +1,80 @@
+{
+  "source_sha256": "ba103be988398288f2204ef70835745c5d9648c3e2ddd2421a97e03ad19dd4cf",
+  "by_author": {
+    "Александр Блок": {
+      "works": 1089,
+      "lines": 18981,
+      "words": 83455,
+      "lines16": 561,
+      "lines32": 86
+    },
+    "Александр Пушкин": {
+      "works": 525,
+      "lines": 13080,
+      "words": 59972,
+      "lines16": 262,
+      "lines32": 116
+    },
+    "Афанасий Фет": {
+      "works": 790,
+      "lines": 12728,
+      "words": 60346,
+      "lines16": 332,
+      "lines32": 53
+    },
+    "Валерий Брюсов": {
+      "works": 1400,
+      "lines": 31203,
+      "words": 147707,
+      "lines16": 965,
+      "lines32": 214
+    },
+    "Иван Крылов": {
+      "works": 189,
+      "lines": 6142,
+      "words": 34730,
+      "lines16": 171,
+      "lines32": 80
+    },
+    "Константин Бальмонт": {
+      "works": 924,
+      "lines": 21082,
+      "words": 105113,
+      "lines16": 594,
+      "lines32": 157
+    },
+    "Михаил Лермонтов": {
+      "works": 311,
+      "lines": 7492,
+      "words": 35904,
+      "lines16": 195,
+      "lines32": 61
+    }
+  },
+  "original": {
+    "works": 1025,
+    "lines": 26714,
+    "words": 130606,
+    "lines16": 628,
+    "lines32": 257
+  },
+  "extra": {
+    "works": 4203,
+    "lines": 83994,
+    "words": 396621,
+    "lines16": 2452,
+    "lines32": 510
+  },
+  "combined": {
+    "works": 5228,
+    "lines": 110708,
+    "words": 527227,
+    "lines16": 3080,
+    "lines32": 767
+  },
+  "train_sha256": "494921de8ac1a7ee69db98607d84aba74e4a93d429069e6c67cca7bd4bf70a36",
+  "held_out_sha256": {
+    "validation": "135cf95bd91859dbf760d6f9dbfc5aa1385a074a1239887940942b218d7c6cb7",
+    "test": "d646190912ecb9cf79305829673ff506bc23873483a4591d6a35857208576bc3"
+  }
+}

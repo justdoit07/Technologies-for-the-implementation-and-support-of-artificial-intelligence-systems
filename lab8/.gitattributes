@@ -1,0 +1,12 @@
+* text=auto
+model/parts/* binary
+*.docx binary
+*.png binary
+*.ipynb -text
+*.jsonl -text
+*.json -text
+*.csv -text
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf

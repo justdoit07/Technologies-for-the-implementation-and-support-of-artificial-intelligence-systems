@@ -1,0 +1,1 @@
+Тема 18. Выборка из PoetryCorpus И. Гусева и RU Poetry Dataset v1.0.0 (kskadart). Отобраны стихи трёх авторов, очищены разметка и нумерация, исключены совпадения. https://github.com/kskadart/ru-poetry-dataset  https://github.com/IlyaGusev/PoetryCorpus. Опыт с 7 авторами. Состав выборки и формат изменены. Исключены совпадения с исходными выборками этапов 2 и 3.

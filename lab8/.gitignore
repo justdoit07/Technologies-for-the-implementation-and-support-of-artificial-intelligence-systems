@@ -1,0 +1,12 @@
+/Lab8_poetry.zip
+/model/model.safetensors
+/latency.csv
+.prepare-*/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+~$*
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+numpy==2.2.6
+tokenizers==0.22.1
+safetensors==0.6.2
+fastapi==0.118.0
+pydantic==2.11.9
+uvicorn==0.37.0
+prometheus-client==0.23.1

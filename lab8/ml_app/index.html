@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Продолжение стихотворения · ruGPT-8</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#203e39;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,93%);margin:0 auto;padding:32px 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #b1bdb0;padding-bottom:15px}
+.brand{font: bold 23px Georgia,serif;letter-spacing:-.3px}.brand i{font-weight:400}
+nav{display:flex;gap:20px}a{color:inherit;text-underline-offset:4px}
+h1{font:400 clamp(30px,5vw,46px)/1.12 Georgia,serif;letter-spacing:-1px;margin:26px 0 24px}
+.box{display:grid;grid-template-columns:45% 55%;border:1px solid #c8d1c6;border-radius:12px;overflow:hidden;background:#fffefa}
+form,article{padding:30px 34px}
+article{background:#e5eee7;position:relative;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+article svg{position:absolute;bottom:0;right:0;width:58%;opacity:.48;z-index:-1}
+label,.label{display:block;font-weight:600;font-size:15px}
+input,textarea,button,select{font:inherit;color:inherit;width:100%;border-radius:6px;border:1px solid #afbeb1;background:#fffefa;padding:9px 12px}
+textarea{margin-top:7px;resize:vertical;min-height:84px;font:21px/1.4 Georgia,serif}
+.row{margin:12px 0 0}.row label{flex:1}
+input,select{display:block;margin-top:6px}input[type=range]{accent-color:#196453;width:100%;padding:0;margin:13px 0 22px}
+button{color:white;background:#185348;border:0;cursor:pointer;padding:12px;font-weight:600}
+button:disabled{opacity:.55}button:hover{background:#216859}
+#poem{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(20px,2.4vw,27px)/1.48 Georgia,serif;margin:26px 0 50px;color:#183d34}
+#start{font-style:italic}#msg,footer,.quiet{font-size:14px;color:#465e56}
+#msg{align-self:flex-start;background:#e5eee7cc}footer{margin-top:18px;flex-wrap:wrap}
+@media(max-width:740px){.box{grid-template-columns:1fr}form,article{padding:21px}nav{font-size:14px;gap:10px}article{min-height:270px}}
+</style></head>
+<body><main>
+<header><div class="brand">ruGPT<i>–8</i></div><nav><a href="/docs">API</a><a href="/metrics">Метрики</a></nav></header>
+<h1>Продолжение стихотворения</h1>
+<div class="box">
+<form id="settings">
+<label>Начало стихотворения<textarea name="prompt" maxlength="240" rows="2" required>Над тихой рекой</textarea></label>
+<div class="row"><label>Новых строк<select name="lines"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Seed<input name="seed" type="number" value="18" min="0" max="2147483647" required></label></div>
+<div class="row"><label for="temp">Температура</label><output id="value">0,8</output></div>
+<input type="range" id="temp" name="temperature" value="0.8" min="0.2" max="1.2" step="0.1">
+<button>Продолжить стихотворение</button>
+</form>
+<article aria-live="polite">
+<svg viewBox="0 0 340 190" fill="none" stroke="#90b5a4"><circle cx="220" cy="82" r="44" fill="#eed8ac" stroke="none"/>
+<path d="M5 190Q128 108 213 133T360 103M45 191Q132 135 218 143T359 124M72 192Q142 150 224 153T350 140M105 193Q146 163 233 165T349 154M151 191Q190 171 240 175T355 168M168 127Q243 120 291 104T350 97M238 119Q314 80 350 83"/></svg>
+<div><div class="label">Результат</div>
+<div id="poem"><span id="start"></span><span id="answer" class="quiet">Здесь появятся новые строки.</span></div></div>
+<div id="msg">Измените seed, чтобы получить другой вариант.</div>
+</article></div>
+<footer><span>Модель обучена на стихах семи русских поэтов</span><span>Лабораторная работа № 8</span></footer>
+</main><script>
+const el=s=>document.querySelector(s), form=el('form');
+el('#temp').oninput=e=>el('#value').textContent=Number(e.target.value).toLocaleString('ru');
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const q=Object.fromEntries(new FormData(form));
+ for(const k of ['temperature','seed','lines']) q[k]=Number(q[k]);
+ el('button').disabled=true;el('#msg').textContent='Генерация…';
+ el('#start').textContent='';el('#answer').textContent='';
+ const t=performance.now();
+ try {
+  const r=await fetch('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+  const d=await r.json();
+  if(!r.ok) throw Error(typeof d.detail==='string'?d.detail:'Проверьте начало стихотворения и параметры.');
+  el('#start').textContent=d.prompt+'\n';el('#answer').className='';el('#answer').textContent=d.continuation;
+  el('#msg').textContent=(d.complete?'':'Достигнут лимит. ')+'Токенов: '+d.tokens+'   ·   '+((performance.now()-t)/1000).toFixed(2).replace('.',',')+' с';
+ }catch(err){el('#msg').textContent=err.message}finally{el('button').disabled=false}
+};
+</script></body></html>
